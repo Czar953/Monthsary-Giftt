@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Romantic Monthsary Gift</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fcefee, #ffd7e1);
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #8a0a3d;
+  }
+
+  #container {
+    text-align: center;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255 255 255 / 0.85);
+    box-shadow: 0 8px 25px rgb(255 20 80 / 0.3);
+    max-width: 600px;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 0.2em;
+    opacity: 0;
+    animation: fadeInMoveUp 1.5s forwards;
+  }
+
+  #subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #b0486e;
+    opacity: 0;
+    animation: fadeInMoveUp 1.5s 1s forwards;
+  }
+
+  #message {
+    font-size: 1.3rem;
+    margin: 0 15px;
+    line-height: 1.6em;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    display: none;
+  }
+
+  button {
+    margin-top: 30px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #ffcd3c, #eca927);
+    color: #533600;
+    border: none;
+    padding: 12px 50px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(236,169,39, 0.7);
+    transition: box-shadow 0.3s ease;
+    opacity: 0;
+    display: none;
+  }
+  button:hover {
+    box-shadow: 0 10px 30px rgba(236,169,39, 1);
+  }
+
+  #heart {
+    font-size: 5rem;
+    color: #ff2a6d;
+    margin-top: 40px;
+    opacity: 0;
+    animation: pulseHeart 1.2s ease-in-out infinite;
+    display: none;
+  }
+
+  /* Animations */
+  @keyframes fadeInMoveUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+
+  /* Sunflower styling */
+  #sunflower {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 40px;
+  }
+
+  .petal {
+    position: absolute;
+    width: 50px;
+    height: 100px;
+    background: radial-gradient(circle at center, #ffeb3b 60%, #fbc02d 90%);
+    border-radius: 50% 50% 20% 20%;
+    transform-origin: bottom center;
+    opacity: 0;
+    transform: scale(0.1);
+    animation: bloomPetal 0.8s forwards;
+  }
+
+  /* Arrange 12 petals evenly around the center */
+  .petal:nth-child(n) {
+    top: 10px;
+    left: 85px;
+  }
+
+  .petal:nth-child(1)  { --rotate: 0deg;   animation-delay: 0.1s; }
+  .petal:nth-child(2)  { --rotate: 30deg;  animation-delay: 0.2s; }
+  .petal:nth-child(3)  { --rotate: 60deg;  animation-delay: 0.3s; }
+  .petal:nth-child(4)  { --rotate: 90deg;  animation-delay: 0.4s; }
+  .petal:nth-child(5)  { --rotate: 120deg; animation-delay: 0.5s; }
+  .petal:nth-child(6)  { --rotate: 150deg; animation-delay: 0.6s; }
+  .petal:nth-child(7)  { --rotate: 180deg; animation-delay: 0.7s; }
+  .petal:nth-child(8)  { --rotate: 210deg; animation-delay: 0.8s; }
+  .petal:nth-child(9)  { --rotate: 240deg; animation-delay: 0.9s; }
+  .petal:nth-child(10) { --rotate: 270deg; animation-delay: 1.0s; }
+  .petal:nth-child(11) { --rotate: 300deg; animation-delay: 1.1s; }
+  .petal:nth-child(12) { --rotate: 330deg; animation-delay: 1.2s; }
+
+  @keyframes bloomPetal {
+    0% { opacity: 0; transform: rotate(var(--rotate)) scale(0.1); }
+    100% { opacity: 1; transform: rotate(var(--rotate)) scale(1); }
+  }
+
+  #center {
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at center, #5a3926 40%, #3c2616 90%);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.1);
+    animation: bloomCenter 1s forwards 1.5s;
+    box-shadow: inset 3px 3px 6px #7d5535, inset -3px -3px 6px #331d0b;
+  }
+
+  @keyframes bloomCenter {
+    0% { opacity: 0; transform: scale(0.1); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <h1>Happy Monthsary, Lablab!</h1>
+  <div id="subtitle">I Love You Always lablab </div>
+
+  <div id="sunflower">
+    <!-- 12 petals for a fuller bloom -->
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div id="center"></div>
+  </div>
+
+  <button id="showMessageBtn">See the message</button>
+  <p id="message"></p>
+  <div id="heart">&#10084;&#65039;</div>
+</div>
+
+<script>
+  const button = document.getElementById('showMessageBtn');
+  const message = document.getElementById('message');
+  const heart = document.getElementById('heart');
+
+  // Show the button after sunflower blooms (~2.5s)
+  setTimeout(() => {
+    button.style.display = 'inline-block';
+    let opacity = 0;
+    const fadeInterval = setInterval(() => {
+      opacity += 0.05;
+      button.style.opacity = opacity;
+      if (opacity >= 1) clearInterval(fadeInterval);
+    }, 50);
+  }, 3000);
+
+  button.addEventListener('click', () => {
+    button.style.display = 'none';
+    message.style.display = 'block';
+    message.style.opacity = 1;
+    message.textContent =
+      "Happy Monthsary lablab, maraming salamat sa lahat ng ginawa mo para sa akin, diko alam kung papaano makakabawi sayo pero hayaan mo makakabawi din ako sayo susunod. Siguro eto muna ang maibibigay kong gift sayo kahit sa simpleng web gift lang. Sorry kung diko naibigay yung mga bagay na gusto mo — bawi nalang po ako susunod, lablab. baka sabihin mo na ulit ulit nalang tong sinasabi ko! sasakalin talaga kita, mas pinaganda lang emee.I love you always 💛";
+
+    // show heart after 10s instead of 1 minute (for demo)
+    setTimeout(() => {
+      heart.style.display = 'block';
+      heart.style.opacity = 1;
+    }, 10000);
+  });
+</script>
+</body>
+</html>
